@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat — ORCHET Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D93A21',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FDE7E2',
+        'on-primary-soft': '#8A1F10',
+        'secondary': '#F2A516',
+        'on-secondary': '#3B2A00',
+        'secondary-soft': '#FEF3D6',
+        'on-secondary-soft': '#5C3D00',
+        'tertiary': '#14A38B',
+        'on-tertiary': '#2A2A2A',
+        'tertiary-soft': '#E0F5F1',
+        'on-tertiary-soft': '#0B5C4E',
+        'background': '#F6F5F1',
+        'on-background': '#1C1B1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1B1A',
+        'surface-2': '#F0EEE8',
+        'on-surface-2': '#1C1B1A',
+        'ink': '#1C1B1A',
+        'ink-2': '#6F6B66',
+        'line': '#E8E5DE',
+        'inverse': '#1F1D1B',
+        'on-inverse': '#FFFFFF',
+        'success': '#1A874D',
+        'success-soft': '#E3F6EC',
+        'on-success-soft': '#0F5C33',
+        'warning': '#AA6700',
+        'warning-soft': '#FFF2D9',
+        'on-warning-soft': '#6E4100',
+        'danger': '#B3261E',
+        'danger-soft': '#FCE8E6',
+        'on-danger-soft': '#7A1610',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'gap': '12px',
+        'page': '16px',
+        'md': '20px',
+        'section': '24px',
+        'lg': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'spring': '220ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'spring': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-background flex flex-col pb-28 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Bar -->
+    <header class="px-page pt-page pb-gap flex items-center justify-between gap-gap">
+      <h1 data-design-text-token="headline" class="font-headline text-headline text-ink">Buat</h1>
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cari" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-line text-ink hover:bg-surface-2 transition-colors duration-press">
+          <span class="material-symbols-rounded text-[22px]">search</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-line text-ink hover:bg-surface-2 transition-colors duration-press">
+          <span class="material-symbols-rounded text-[22px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-section px-page">
+
+      <!-- 1. Page Header -->
+      <section class="bg-surface rounded-2xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-md flex flex-col gap-gap">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="caption" class="px-gap py-xs rounded-full bg-primary-soft text-on-primary-soft font-body text-caption font-semibold">Hai, Rian</span>
+          <span data-design-text-token="caption" class="inline-flex items-center gap-xs px-gap py-xs rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-caption font-semibold">
+            <span class="material-symbols-rounded text-[16px] text-tertiary">bolt</span>
+            <span>Mulai Render</span>
+          </span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="headline" class="font-headline text-headline text-ink">Buat Video 🔥</h2>
+          <p data-design-text-token="body" class="font-body text-body text-ink-2 text-pretty">Deskripsikan ide dan masukkan prompt kode untuk menghasilkan video sinkronisasi ketukan</p>
+        </div>
+      </section>
+
+      <!-- 2. Form: Parameter Video & Prompt Kode -->
+      <form action="../detail-video/DetailVideo.html" class="bg-surface rounded-2xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-md flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-sm" class="font-headline text-title-sm text-ink">Parameter Video &amp; Prompt Kode</h3>
+          <span class="material-symbols-rounded text-[20px] text-ink-2">tune</span>
+        </div>
+
+        <!-- Field 1: Deskripsi Ide -->
+        <label data-component-id="input-field-code" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="caption" class="font-body text-caption font-bold text-ink-2">Deskripsi Ide</span>
+          <textarea rows="3" class="w-full p-page rounded-md bg-surface-2 border border-line text-ink font-body text-body placeholder:text-ink-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary resize-none">Pemandangan kota cyberpunk Tokyo di malam hari dengan cahaya neon hangat dan transisi cepat</textarea>
+          <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Ceritakan gaya visual, suasana, dan alur cerita yang kamu inginkan</span>
+        </label>
+
+        <!-- Field 2: Prompt Kode Beat-Sync -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-body text-caption font-bold text-ink-2">Prompt Kode Beat-Sync</span>
+            <button type="button" class="inline-flex items-center gap-xs text-on-primary-soft font-body text-caption font-semibold">
+              <span class="material-symbols-rounded text-[15px]">content_paste</span>
+              <span data-design-text-token="caption">Tempel</span>
+            </button>
+          </div>
+          <textarea rows="3" class="w-full p-page rounded-md bg-surface-2 border border-line text-ink font-mono text-mono placeholder:text-ink-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary resize-none">orchet.sync(audio=cafe_jazz_loop, bpm=128, cut_every=2)</textarea>
+          <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Gunakan skrip Python atau JSON untuk mengatur ketukan musik secara presisi</span>
+        </label>
+
+        <!-- Submit Button -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-full bg-primary text-on-primary font-headline text-title-sm shadow-sm transition-transform duration-press ease-press active:scale-[0.98] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-rounded text-[20px]">auto_awesome</span>
+          <span data-design-text-token="title-sm">Buat Video Sekarang</span>
+        </button>
+      </form>
+
+    </main>
+
+    <!-- Floating Bottom Tab Bar -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(390px-32px)] max-w-[calc(100%-32px)] z-30">
+      <div class="bg-surface rounded-full border border-line shadow-[0_10px_28px_rgba(28,27,26,0.10)] px-sm py-sm grid grid-cols-5 items-center">
+        <a href="../beranda/Beranda.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">home</span>
+          <span data-design-text-token="label" class="font-body text-label">Beranda</span>
+        </a>
+        <a href="../template/Template.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">grid_view</span>
+          <span data-design-text-token="label" class="font-body text-label">Template</span>
+        </a>
+        <div class="flex items-center justify-center">
+          <a href="../buat/Buat.html" aria-current="page" aria-label="Buat" class="w-12 h-12 -mt-4 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_6px_16px_rgba(217,58,33,0.35)] ring-4 ring-primary-soft transition-transform duration-press active:scale-95">
+            <span class="material-symbols-rounded text-[26px]">add</span>
+          </a>
+        </div>
+        <a href="../studio/Studio.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">movie</span>
+          <span data-design-text-token="label" class="font-body text-label">Studio</span>
+        </a>
+        <a href="../saya/Saya.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">person</span>
+          <span data-design-text-token="label" class="font-body text-label">Saya</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

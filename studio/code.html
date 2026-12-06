@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio — ORCHET Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D93A21',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FDE7E2',
+        'on-primary-soft': '#8A1F10',
+        'secondary': '#F2A516',
+        'on-secondary': '#3B2A00',
+        'secondary-soft': '#FEF3D6',
+        'on-secondary-soft': '#5C3D00',
+        'tertiary': '#14A38B',
+        'on-tertiary': '#2A2A2A',
+        'tertiary-soft': '#E0F5F1',
+        'on-tertiary-soft': '#0B5C4E',
+        'background': '#F6F5F1',
+        'on-background': '#1C1B1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1B1A',
+        'surface-2': '#F0EEE8',
+        'on-surface-2': '#1C1B1A',
+        'ink': '#1C1B1A',
+        'ink-2': '#6F6B66',
+        'line': '#E8E5DE',
+        'inverse': '#1F1D1B',
+        'on-inverse': '#FFFFFF',
+        'success': '#1A874D',
+        'success-soft': '#E3F6EC',
+        'on-success-soft': '#0F5C33',
+        'warning': '#AA6700',
+        'warning-soft': '#FFF2D9',
+        'on-warning-soft': '#6E4100',
+        'danger': '#B3261E',
+        'danger-soft': '#FCE8E6',
+        'on-danger-soft': '#7A1610',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'gap': '12px',
+        'page': '16px',
+        'md': '20px',
+        'section': '24px',
+        'lg': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'spring': '220ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'spring': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-background flex flex-col pb-28 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand Header -->
+    <header class="px-page pt-page pb-gap flex items-center justify-between gap-gap">
+      <div class="flex items-center gap-sm">
+        <div class="w-10 h-10 rounded-sm bg-primary text-on-primary flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">movie</span>
+        </div>
+        <span data-design-text-token="title" class="font-headline text-title text-ink">ORCHET Studio</span>
+      </div>
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cari" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-line text-ink hover:bg-surface-2 transition-colors duration-press">
+          <span class="material-symbols-rounded text-[22px]">search</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-line text-ink hover:bg-surface-2 transition-colors duration-press">
+          <span class="material-symbols-rounded text-[22px]">notifications</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-section px-page">
+
+      <!-- Large Hero Card (radius 28 -> rounded-2xl) -->
+      <section class="bg-surface rounded-2xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-md flex flex-col gap-md">
+
+        <!-- Warm Illustrated Collage of Video Thumbnails -->
+        <div class="grid grid-cols-3 gap-sm">
+          <div class="col-span-2 aspect-[4/3] rounded-lg overflow-hidden bg-surface-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN3GW8YBHzqTD8hRUYgoIgprOscx8rn6UQu9hsXUqLmGgp2lAYHadsV-NyezrxVotiCWpBsLP5FRB5HXnH6fQILMZCrrPHQ9ySko7fQvDF3cUvF9kYVO5miWZ6Ls_Zsv4Yiyd1Ipx_PGkZ11vl-jNCRSrfL1_KzHUOym5QjACnKxPLnZ0Q-1mWINAF2UOG1c-7C_uwmw-0i-7LF_Y-LvkwALNpCeDSzrdexMoMT8MATVkEhVLbMFfWq1xP" alt="Langit anime cerah" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="flex-1 rounded-md overflow-hidden bg-surface-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCi92tBrzjvHF2Ki7zAv5LXaMyjvM3q57Fu_W7HI3UCZExR9szLfDW54GzAFkcYnQqzwMwbF8TG_oXydlFClqDz_j75SvR8vDKR7Bq6wuI8U7ZarLqjIcNSVREOhT-xV0cFRiTkkom1jaip58TJAxC-CjRNAqbB_nbpsmt_3g6gkM7yPgnvjuhalLVJOpshuGHNGOP3z4qFvICmGp0_VpzFmFRl72EVvvZ8IMj0Jih8nujWGSMK3CT6W_-2_18" alt="Foto produk bersih" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 rounded-md overflow-hidden bg-surface-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcWOW100raWTtupdktYrexJX7Fgte6gHGYPUfZNkhATUIwWYQ4YK0WSPwWgn3CHeCrky1BE4Ls9T-02rd6htYtmjmSdA-ywzFKDmYDBWh82cuHHdRULHzZqgAHcPJDGaJ5kvOn9A38TIOrbeSnipegVuayPU8PLt_h6H03h9BwVFnpxk1IJQ7H_Ee9us3siT4xqvsnWZh53u73lEOdAzBUAI0RYXqfQ-MhFOo7Gm5JJwItiSakZjGJrgg" alt="Cuplikan film hangat" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <div class="flex flex-col gap-sm">
+          <h1 data-design-text-token="display" class="font-display text-headline text-ink text-balance">Ide jadi video, tinggal salin.</h1>
+          <p data-design-text-token="body" class="font-body text-body text-ink-2 text-pretty">Tulis ide, salin prompt ke Gemini, tempel hasilnya. Render langsung di perangkatmu.</p>
+        </div>
+
+        <!-- Three Step Pills with Icons -->
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="inline-flex items-center gap-xs h-9 px-gap rounded-full bg-surface-2 text-ink font-body text-caption font-semibold">
+            <span class="material-symbols-rounded text-[16px] text-primary">edit_note</span>
+            <span data-design-text-token="caption">1 Tulis ide</span>
+          </span>
+          <span class="inline-flex items-center gap-xs h-9 px-gap rounded-full bg-surface-2 text-ink font-body text-caption font-semibold">
+            <span class="material-symbols-rounded text-[16px] text-primary">content_paste</span>
+            <span data-design-text-token="caption">2 Tempel kode</span>
+          </span>
+          <span class="inline-flex items-center gap-xs h-9 px-gap rounded-full bg-surface-2 text-ink font-body text-caption font-semibold">
+            <span class="material-symbols-rounded text-[16px] text-primary">movie</span>
+            <span data-design-text-token="caption">3 Ekspor</span>
+          </span>
+        </div>
+
+        <!-- Jade Note Chip -->
+        <div>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-sm h-[36px] px-page rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-caption font-semibold">
+            <span class="material-symbols-rounded text-[18px] text-tertiary" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="caption">Render di perangkatmu, tanpa server</span>
+          </span>
+        </div>
+
+        <!-- Bottom CTAs -->
+        <div class="flex flex-col items-center gap-sm pt-xs">
+          <a href="../buat/Buat.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-full bg-primary text-on-primary font-headline text-title-sm shadow-sm transition-transform duration-press ease-press active:scale-[0.98]">
+            <span data-design-text-token="title-sm">Mulai</span>
+          </a>
+          <a href="../detail-video/DetailVideo.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center min-h-[44px] px-page rounded-full text-on-primary-soft font-headline text-title-sm hover:bg-primary-soft transition-colors duration-press">
+            <span data-design-text-token="title-sm">Lihat contoh</span>
+          </a>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Tab Bar -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(390px-32px)] max-w-[calc(100%-32px)] z-30">
+      <div class="bg-surface rounded-full border border-line shadow-[0_10px_28px_rgba(28,27,26,0.10)] px-sm py-sm grid grid-cols-5 items-center">
+        <a href="../beranda/Beranda.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">home</span>
+          <span data-design-text-token="label" class="font-body text-label">Beranda</span>
+        </a>
+        <a href="../template/Template.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">grid_view</span>
+          <span data-design-text-token="label" class="font-body text-label">Template</span>
+        </a>
+        <div class="flex items-center justify-center">
+          <a href="../buat/Buat.html" aria-label="Buat Video Baru" class="w-12 h-12 -mt-4 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_6px_16px_rgba(217,58,33,0.35)] transition-transform duration-press active:scale-95">
+            <span class="material-symbols-rounded text-[26px]">add</span>
+          </a>
+        </div>
+        <a href="../studio/Studio.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-primary">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">movie</span>
+          <span data-design-text-token="label" class="font-body text-label font-semibold">Studio</span>
+        </a>
+        <a href="../saya/Saya.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">person</span>
+          <span data-design-text-token="label" class="font-body text-label">Saya</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

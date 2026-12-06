@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saya — ORCHET Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D93A21',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FDE7E2',
+        'on-primary-soft': '#8A1F10',
+        'secondary': '#F2A516',
+        'on-secondary': '#3B2A00',
+        'secondary-soft': '#FEF3D6',
+        'on-secondary-soft': '#5C3D00',
+        'tertiary': '#14A38B',
+        'on-tertiary': '#2A2A2A',
+        'tertiary-soft': '#E0F5F1',
+        'on-tertiary-soft': '#0B5C4E',
+        'background': '#F6F5F1',
+        'on-background': '#1C1B1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1B1A',
+        'surface-2': '#F0EEE8',
+        'on-surface-2': '#1C1B1A',
+        'ink': '#1C1B1A',
+        'ink-2': '#6F6B66',
+        'line': '#E8E5DE',
+        'inverse': '#1F1D1B',
+        'on-inverse': '#FFFFFF',
+        'success': '#1A874D',
+        'success-soft': '#E3F6EC',
+        'on-success-soft': '#0F5C33',
+        'warning': '#AA6700',
+        'warning-soft': '#FFF2D9',
+        'on-warning-soft': '#6E4100',
+        'danger': '#B3261E',
+        'danger-soft': '#FCE8E6',
+        'on-danger-soft': '#7A1610',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'gap': '12px',
+        'page': '16px',
+        'md': '20px',
+        'section': '24px',
+        'lg': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', fontWeight: '700' }],
+        'body': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'spring': '220ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'spring': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-background flex flex-col pb-28 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Bar -->
+    <header class="px-page pt-page pb-gap flex items-center justify-between gap-gap">
+      <h1 data-design-text-token="headline" class="font-headline text-headline text-ink">Saya</h1>
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cari" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-line text-ink hover:bg-surface-2 transition-colors duration-press">
+          <span class="material-symbols-rounded text-[22px]">search</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-line text-ink hover:bg-surface-2 transition-colors duration-press">
+          <span class="material-symbols-rounded text-[22px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-section px-page">
+
+      <!-- 1. Detail Header (Profile Card) -->
+      <section class="bg-surface rounded-2xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-md flex flex-col gap-page">
+        <div class="flex items-center justify-between gap-gap">
+          <div class="flex items-center gap-gap">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxig7pvcOJ6Gsvrh9SqthbhFJnlUFkNlpMgXZ5PNeF4xXiwizLm8ZNx0sDamqdOSL9sg8bnjUNtDQBV4aby9J9vPph8nYFQGCst0GtjtwssvvuVujteG2ZCE1q7_OX8jGbiuIr_ZeHWLIuJV2_awTpjW_aoX2pfq6Kc69ATKF-TBluH8VbfrobWnJ66GyiSl6pcyGxg6nxFN3jwyVpIjtkgdi1s7Q1JZVEl58aS0FeKHSehQ" alt="Rian Arinata" class="w-16 h-16 rounded-full object-cover border-2 border-primary-soft shrink-0">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title" class="font-headline text-title text-ink">Rian Arinata</h2>
+              <p data-design-text-token="caption" class="font-body text-caption text-ink-2">Kreator ORCHET Studio Pro</p>
+            </div>
+          </div>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[36px] px-page rounded-full border-[1.5px] border-ink bg-surface text-ink font-headline text-caption font-bold shrink-0">
+            <span data-design-text-token="caption">Edit Profil</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-sm pt-gap border-t border-line text-center">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title" class="font-mono text-title tabular-nums text-ink font-bold">12</span>
+            <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Proyek</span>
+          </div>
+          <div class="flex flex-col gap-0.5 border-x border-line">
+            <span data-design-text-token="title" class="font-mono text-title tabular-nums text-ink font-bold">1.4K</span>
+            <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Pengikut</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title" class="font-mono text-title tabular-nums text-ink font-bold">86</span>
+            <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Disukai</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Stat Tiles (3 tiles) -->
+      <section aria-label="Statistik kreator" class="grid grid-cols-3 gap-sm items-stretch">
+        <article class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex flex-col justify-between gap-xs h-full">
+          <span data-design-text-token="label" class="font-body text-label text-ink-2">Penyimpanan Cloud</span>
+          <span data-design-text-token="title" class="font-mono text-title tabular-nums text-ink font-bold">45 GB</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-success font-semibold">+5 GB</span>
+            <span data-design-text-token="label" class="font-body text-label text-ink-2">dari 100 GB</span>
+          </div>
+        </article>
+
+        <article class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex flex-col justify-between gap-xs h-full">
+          <span data-design-text-token="label" class="font-body text-label text-ink-2">Status Sinkronisasi</span>
+          <span data-design-text-token="title" class="font-mono text-title tabular-nums text-on-tertiary-soft font-bold">100%</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-tertiary-soft font-semibold">0 error</span>
+            <span data-design-text-token="label" class="font-body text-label text-ink-2">siap ekspor</span>
+          </div>
+        </article>
+
+        <article class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex flex-col justify-between gap-xs h-full">
+          <span data-design-text-token="label" class="font-body text-label text-ink-2">Total Ekspor</span>
+          <span data-design-text-token="title" class="font-mono text-title tabular-nums text-primary font-bold">34</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-success font-semibold">+8</span>
+            <span data-design-text-token="label" class="font-body text-label text-ink-2">target 50</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Koleksi Proyek Tersimpan (5 entries) -->
+      <section class="flex flex-col gap-gap">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-ink">Koleksi Proyek Tersimpan 🎬</h2>
+            <span data-design-text-token="mono-sm" class="px-sm py-xs rounded-full bg-surface-2 text-ink-2 font-mono text-mono-sm tabular-nums">12</span>
+          </div>
+          <a href="../detail-video/DetailVideo.html" class="text-on-primary-soft font-body text-caption font-semibold hover:underline">
+            <span data-design-text-token="caption">Lihat semua &gt;</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <!-- Row 1 -->
+          <a href="../detail-video/DetailVideo.html" class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap hover:border-primary transition-colors duration-press">
+            <div class="w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink truncate">Neon Sunset Cyberpunk</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-label font-semibold shrink-0">Siap</span>
+              </div>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-ink-2 truncate">Beat EDM 128 BPM · 1080p 60fps · Hari ini · 04 Des</p>
+            </div>
+          </a>
+
+          <!-- Row 2 -->
+          <a href="../detail-video/DetailVideo.html" class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap hover:border-primary transition-colors duration-press">
+            <div class="w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink truncate">Lo-Fi Coffee Morning</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-label font-semibold shrink-0">Siap</span>
+              </div>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-ink-2 truncate">Chillhop 85 BPM · 4K HDR · 02 Des · 15.2 MB</p>
+            </div>
+          </a>
+
+          <!-- Row 3 -->
+          <a href="../detail-video/DetailVideo.html" class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap hover:border-primary transition-colors duration-press">
+            <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink truncate">Cyber City Drone Shot</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-body text-label font-semibold shrink-0">Render</span>
+              </div>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-ink-2 truncate">Synthwave 130 BPM · 1080p · 29 Nov · 42.1 MB</p>
+            </div>
+          </a>
+
+          <!-- Row 4 -->
+          <a href="../detail-video/DetailVideo.html" class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap hover:border-primary transition-colors duration-press">
+            <div class="w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink truncate">Abstract Liquid Flow</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-label font-semibold shrink-0">Siap</span>
+              </div>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-ink-2 truncate">Ambient 70 BPM · 4K · 25 Nov · 18.0 MB</p>
+            </div>
+          </a>
+
+          <!-- Row 5 -->
+          <a href="../detail-video/DetailVideo.html" class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap hover:border-primary transition-colors duration-press">
+            <div class="w-10 h-10 rounded-full bg-surface-2 text-ink-2 flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink truncate">Retro Arcade Game</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-surface-2 text-ink-2 font-body text-label font-semibold shrink-0">Draft</span>
+              </div>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-ink-2 truncate">Chiptune 140 BPM · 720p · 20 Nov · 8.4 MB</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Lencana Pencapaian (5 entries) -->
+      <section class="flex flex-col gap-gap">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-ink">Lencana Pencapaian ✨</h2>
+            <span data-design-text-token="mono-sm" class="px-sm py-xs rounded-full bg-surface-2 text-ink-2 font-mono text-mono-sm tabular-nums">5</span>
+          </div>
+          <a href="#lencana" class="text-on-primary-soft font-body text-caption font-semibold hover:underline">
+            <span data-design-text-token="caption">Lihat semua &gt;</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <div class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap">
+            <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">military_tech</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Master Beat-Sync</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-label font-semibold">Aktif</span>
+              </div>
+              <p data-design-text-token="caption" class="font-body text-caption text-ink-2">Berhasil menyinkronkan 10 lagu berbeda · Diraih 04 Des</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap">
+            <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">military_tech</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Prompt Artisan</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-label font-semibold">Aktif</span>
+              </div>
+              <p data-design-text-token="caption" class="font-body text-caption text-ink-2">Menulis 50 deskripsi kode video unik · Diraih 01 Des</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap">
+            <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">military_tech</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Cloud Pioneer</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-label font-semibold">Aktif</span>
+              </div>
+              <p data-design-text-token="caption" class="font-body text-caption text-ink-2">Menggunakan penyimpanan cloud hingga 45 GB · Diraih 28 Nov</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap">
+            <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">military_tech</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Speed Render</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-label font-semibold">Aktif</span>
+              </div>
+              <p data-design-text-token="caption" class="font-body text-caption text-ink-2">Menyelesaikan ekspor video dalam 30 detik · Diraih 22 Nov</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] p-gap flex items-center gap-gap">
+            <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">military_tech</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-ink">First Step</h3>
+                <span data-design-text-token="label" class="px-sm py-0.5 rounded-full bg-tertiary-soft text-on-tertiary-soft font-body text-label font-semibold">Aktif</span>
+              </div>
+              <p data-design-text-token="caption" class="font-body text-caption text-ink-2">Membuat proyek video pertama di ORCHET Studio · Diraih 15 Nov</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Settings Group -->
+      <section class="flex flex-col gap-gap">
+        <div class="flex flex-col gap-sm">
+          <h2 data-design-text-token="label" class="font-body text-label uppercase tracking-wider text-ink-2 px-xs">Akun &amp; Langganan</h2>
+          <div class="bg-surface rounded-2xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] divide-y divide-line">
+            <button type="button" class="w-full p-page flex items-center justify-between gap-gap text-left hover:bg-surface-2/50 rounded-t-2xl">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Paket Kreator</span>
+                <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Akses penuh fitur AI dan rendering prioritas</span>
+              </div>
+              <div class="flex items-center gap-xs shrink-0">
+                <span data-design-text-token="caption" class="font-body text-caption font-semibold text-on-primary-soft">Pro Studio</span>
+                <span class="material-symbols-rounded text-[20px] text-ink-2">chevron_right</span>
+              </div>
+            </button>
+
+            <button type="button" class="w-full p-page flex items-center justify-between gap-gap text-left hover:bg-surface-2/50">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Mata Uang</span>
+                <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Mata uang default untuk aset berbayar</span>
+              </div>
+              <div class="flex items-center gap-xs shrink-0">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-2">IDR</span>
+                <span class="material-symbols-rounded text-[20px] text-ink-2">chevron_right</span>
+              </div>
+            </button>
+
+            <div class="w-full p-page flex items-center justify-between gap-gap">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Sinkronisasi Otomatis</span>
+                <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Cadangkan proyek secara instan ke cloud</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Sinkronisasi Otomatis" class="w-12 h-7 rounded-full bg-primary p-1 flex items-center justify-end shrink-0 transition-colors duration-press">
+                <span class="w-5 h-5 rounded-full bg-on-primary shadow-sm"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <h2 data-design-text-token="label" class="font-body text-label uppercase tracking-wider text-ink-2 px-xs">Preferensi Studio</h2>
+          <div class="bg-surface rounded-2xl border border-line shadow-[0_6px_20px_rgba(28,27,26,0.06)] divide-y divide-line">
+            <button type="button" class="w-full p-page flex items-center justify-between gap-gap text-left hover:bg-surface-2/50 rounded-t-2xl">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Kualitas Ekspor Default</span>
+                <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Resolusi standar untuk video beat-sync</span>
+              </div>
+              <div class="flex items-center gap-xs shrink-0">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-2">1080p 60fps</span>
+                <span class="material-symbols-rounded text-[20px] text-ink-2">chevron_right</span>
+              </div>
+            </button>
+
+            <button type="button" class="w-full p-page flex items-center justify-between gap-gap text-left hover:bg-surface-2/50">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Bahasa Aplikasi</span>
+                <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Bahasa antarmuka ORCHET Studio</span>
+              </div>
+              <div class="flex items-center gap-xs shrink-0">
+                <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Bahasa Indonesia</span>
+                <span class="material-symbols-rounded text-[20px] text-ink-2">chevron_right</span>
+              </div>
+            </button>
+
+            <div class="w-full p-page flex items-center justify-between gap-gap">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-ink">Notifikasi Push</span>
+                <span data-design-text-token="caption" class="font-body text-caption text-ink-2">Kabar terbaru saat render selesai</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Notifikasi Push" class="w-12 h-7 rounded-full bg-primary p-1 flex items-center justify-end shrink-0 transition-colors duration-press">
+                <span class="w-5 h-5 rounded-full bg-on-primary shadow-sm"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Tab Bar -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(390px-32px)] max-w-[calc(100%-32px)] z-30">
+      <div class="bg-surface rounded-full border border-line shadow-[0_10px_28px_rgba(28,27,26,0.10)] px-sm py-sm grid grid-cols-5 items-center">
+        <a href="../beranda/Beranda.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">home</span>
+          <span data-design-text-token="label" class="font-body text-label">Beranda</span>
+        </a>
+        <a href="../template/Template.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">grid_view</span>
+          <span data-design-text-token="label" class="font-body text-label">Template</span>
+        </a>
+        <div class="flex items-center justify-center">
+          <a href="../buat/Buat.html" aria-label="Buat Video Baru" class="w-12 h-12 -mt-4 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_6px_16px_rgba(217,58,33,0.35)] transition-transform duration-press active:scale-95">
+            <span class="material-symbols-rounded text-[26px]">add</span>
+          </a>
+        </div>
+        <a href="../studio/Studio.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-ink-2 hover:text-ink">
+          <span class="material-symbols-rounded text-[22px]">movie</span>
+          <span data-design-text-token="label" class="font-body text-label">Studio</span>
+        </a>
+        <a href="../saya/Saya.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-primary">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+          <span data-design-text-token="label" class="font-body text-label font-semibold">Saya</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
